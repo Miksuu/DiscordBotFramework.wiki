@@ -10,4 +10,11 @@ It has variables such as buttonStyle, and ephemeralResponse, which are parameter
 
 # BaseMessage
 
-BaseMessage
+BaseMessage has variables such messageEmbedTitle, messageDescription, messageEmbedColor and buttonsInTheMessages which define the content of each of the messages. Methods such as CreateTheMessageAndItsButtonsOnTheBaseClass() and CreateTheMessageAndItsButtonsOnTheBaseClassWithAttachmentData() help constructing the messages content. ModifyMessage() message can be used to modify the message which is pretty self explatonory. AddContentToTheEndOfTheMessage() just adds content to the end of the message. GenerateMessage() is the most important abstract method, here the messages content is defined, which can be modified at runtime too.
+
+# BaseChannel
+
+BaseChannel class has variables such as channelName, channelMessages to define the content of the channel, although the channel can be modified later to have a specific message, for example after a button is pressed. Methods such as the abstract HandleChannelSpecificGenerationBehaviour() help generating the right content for the channel, especially if it needs to be modified before executing the channel creation on runtime depending on the conditions.
+
+# BaseCategory
+The BaseCategory class defines different categories, that have specific channels inside them. These are looped through on the init of the bot, creating all of the things mentioned above with the other classes. Categories -> Channels -> Messages -> Buttons. channelTypes concurrentBag defines this, which channels are generated per class.
